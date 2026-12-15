@@ -1,6 +1,6 @@
 # Controle do PC
 
-Control Windows apps from a terminal or a local MCP client. The installer and the four built-in guides are in Brazilian Portuguese.
+Control Windows apps from a terminal or a local MCP client. Setup, the action bar, command help and all four guides follow your Windows display language. Portuguese selects Brazilian Portuguese. Other languages default to English. Tool names, commands and JSON keys remain stable. Some dynamic errors may appear in Portuguese.
 
 **[Download Controle do PC 5.7.0 for Windows x64](https://github.com/TaynanGT/Controle-do-PC/releases/download/v5.7.0/Controle-do-PC-5.7.0-Windows-x64.exe)** · [Release notes and checksum](https://github.com/TaynanGT/Controle-do-PC/releases/tag/v5.7.0)
 
@@ -8,7 +8,7 @@ Control Windows apps from a terminal or a local MCP client. The installer and th
 
 1. Download the installer and verify its SHA-256 against the release notes. This build is unsigned.
 2. Run the installer on Windows 10 or 11 x64. It installs for your Windows account.
-3. To use Codex, select **Conectar ao Codex**. Restart the local client and open a new chat.
+3. To use Codex, select **Connect to Codex** (Conectar ao Codex). Restart the local client and open a new chat.
 4. Try “Use controle_pc to list the open windows without clicking anything.”
 
 You can also run a quick check in PowerShell.
@@ -31,7 +31,7 @@ The optional Codex setup requests tool confirmations and disables elevation requ
 
 ## Requirements and updates
 
-Ordinary desktop actions work without Python. Text recognition uses installed Windows OCR languages. Isolated browser sessions require Microsoft Edge and the Playwright driver for Python. See **Controle do PC → Primeiros passos** in the Start menu for setup.
+Ordinary desktop actions work without Python. Text recognition uses installed Windows OCR languages. Isolated browser sessions require Microsoft Edge and the Playwright driver for Python. See **Controle do PC → Getting started** in the Start menu for setup.
 
 Close connected clients before installing a newer release or uninstalling through Windows Settings. If you edited the Codex entry, review it after uninstalling.
 
