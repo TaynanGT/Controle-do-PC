@@ -1,12 +1,12 @@
 # Measuring Windows apps
 
-This suite compares the released Controle do PC 5.7.1 executable with the Windows Computer Use plugin in Codex. It tests actual windows and checks the answers against known inputs. There is no simulated Computer Use client. The standalone mode measures Controle only.
+This suite compares the released Controle do PC 5.7.7 executable with the Windows Computer Use plugin in Codex. It tests actual windows and checks the answers against known inputs. There is no simulated Computer Use client. The standalone mode measures Controle only.
 
 ## Before a run
 
 Use an unlocked Windows 11 x64 desktop, PowerShell 7.2 or later and Node.js 22 or later. Use a quiet test profile, the same display settings and power mode for both clients, and a fresh output folder for each run. Keep the apps visible. Avoid other input during a run.
 
-1. Verify the [5.7.1 installer and checksum](https://github.com/TaynanGT/Controle-do-PC/releases/tag/v5.7.1) and install it. The runtime SHA-256 is `e4e90ec6d7ab50a82000fa15c472b663fb2905075a7e5b08c10e4cc55ce24bcc`. Setup checks the runtime hash and the MCP version. It refuses other builds.
+1. Verify the [5.7.7 installer and checksum](https://github.com/TaynanGT/Controle-do-PC/releases/tag/v5.7.7) and install it. The runtime SHA-256 is `92155bf76b26169547f5ebc622f33bc859322a16e7fd67a8b672494ce7e5b05e`. Setup checks the runtime hash and the MCP version. It refuses other builds.
 2. The suite skips running targets. Close Character Map, Calculator and 7-Zip File Manager before the run if you want to include them. Calculator comes from Windows. [7-Zip](https://www.7-zip.org/) is optional and is detected under `Program Files\7-Zip`. Use `-NoCharacterMap`, `-NoCalculator` or `-NoSevenZip` to omit individual apps. For Calculator, start from standard mode with a zero display.
 3. Run the commands from this directory. Use the full path to `controle-pc.exe` with `-Controller` if yours is elsewhere. The optional `-SetupController` selects a separate trusted local executable for opening and closing windows and setting up input. Even with the default executable, setup uses a different MCP connection. Never open a local configuration file supplied by someone else.
 
@@ -113,7 +113,7 @@ For work inside an accessibility client, profile cross-process property reads be
 
 Run in a trusted local folder. Keep results outside version control. The raw event log stores durations, outcomes, counts and resource deltas, without desktop titles, UI text, images, user names, PIDs or executable paths. The manifest contains machine specifications and a random run ID. The scratch folder contains the private configuration, generated files and any launch shortcuts. After checking cleanup, inspect that exact folder and remove only the generated files. Keep the original log and manifest together.
 
-The optional `audit.mjs` requires the original timing files (`listings.json`, `alternating.json`, `repeats-0.json` through `repeats-3.json`, and `edits.json`) and the [5.7.1 README](https://github.com/TaynanGT/Controle-do-PC/blob/v5.7.1/README.md). It checks the recorded schedules and recomputes the historical tables. The published medians alone are insufficient for this check. No historical files are needed to run the new tests.
+The optional `audit.mjs` requires the original timing files (`listings.json`, `alternating.json`, `repeats-0.json` through `repeats-3.json`, and `edits.json`) and the [5.7.1 README](https://github.com/TaynanGT/Controle-do-PC/blob/207e2eb72d308090c9a048c865830b71d7e95d3a/README.md). It checks the recorded schedules and recomputes the historical tables. The published medians alone are insufficient for this check. No historical files are needed to run the new tests.
 
 ```powershell
 node .\audit.mjs .\historical .\README-5.7.1.md

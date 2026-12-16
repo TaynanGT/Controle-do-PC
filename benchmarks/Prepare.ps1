@@ -28,8 +28,8 @@ if ($ControlOnly -and $EditPairs) { throw 'The guided edits require both clients
 if ($NoCharacterMap -and $EditPairs) { throw 'Edit pairs require Character Map.' }
 $exe = (Resolve-Path -LiteralPath $Controller).ProviderPath
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash.ToLowerInvariant()
-if ($hash -ne 'e4e90ec6d7ab50a82000fa15c472b663fb2905075a7e5b08c10e4cc55ce24bcc') {
-    throw 'Expected the 5.7.1 runtime from the release installer. Do not point this at the installer or a local build.'
+if ($hash -ne '92155bf76b26169547f5ebc622f33bc859322a16e7fd67a8b672494ce7e5b05e') {
+    throw 'Expected the 5.7.7 runtime from the release installer. Do not point this at the installer or a local build.'
 }
 if (!$SetupController) { $SetupController = $exe }
 $launcher = (Resolve-Path -LiteralPath $SetupController).ProviderPath
@@ -103,7 +103,7 @@ $metadata = [ordered]@{
     os="Windows $($os.DisplayVersion) $($os.CurrentBuild).$($os.UBR)"
     cpu=$cpu.Name.Trim(); threads=$machine.NumberOfLogicalProcessors; ramBytes=$machine.TotalPhysicalMemory
     locale=[cultureinfo]::CurrentUICulture.Name; powershell=$PSVersionTable.PSVersion.ToString()
-    pcVersion='5.7.1'; pcSha256=$hash; setupSha256=(Get-FileHash -LiteralPath $launcher).Hash.ToLowerInvariant()
+    pcVersion='5.7.7'; pcSha256=$hash; setupSha256=(Get-FileHash -LiteralPath $launcher).Hash.ToLowerInvariant()
     plugin=if ($ControlOnly) {$null} else {$PluginVersion}
     apps=$apps; skipped=$skipped; rounds=$Rounds; warmups=$Warmups; editPairs=$EditPairs
     resourceCalls=$ResourceCalls; resourceCycles=$ResourceCycles; timeoutMs=$TimeoutSeconds*1000; code=$code

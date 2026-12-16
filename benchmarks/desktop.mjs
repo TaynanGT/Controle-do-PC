@@ -6,7 +6,7 @@ import { connect, deadline, failure, monitor } from './clients.mjs';
 import { noteText, readCheck } from './checks.mjs';
 
 const base = dirname(fileURLToPath(import.meta.url));
-const runtimeHash = 'e4e90ec6d7ab50a82000fa15c472b663fb2905075a7e5b08c10e4cc55ce24bcc';
+const runtimeHash = '92155bf76b26169547f5ebc622f33bc859322a16e7fd67a8b672494ce7e5b05e';
 const applications = {
   map: /(?:^|[\\/])charmap\.exe$/i,
   zip: /(?:^|[\\/])7zFM\.exe$/i,
@@ -54,7 +54,7 @@ export class Desktop {
     this.monitor = monitor(this.cfg.pwsh);
     this.setup = await connect(this.cfg.launcher);
     this.pc = await connect(this.cfg.exe);
-    if (this.pc.version !== '5.7.1') throw failure('wrong_version');
+    if (this.pc.version !== '5.7.7') throw failure('wrong_version');
     this.log({event:'clients',pc:this.pc.version,setup:this.setup.version,sky:this.sky?.target ?? null});
     if (this.sky) {
       await this.sky.list_apps();
