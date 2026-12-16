@@ -49,6 +49,10 @@ I used two Windows Forms windows with 9 and 153 text boxes on Windows 11 Pro bui
 
 </details>
 
+### Test real Windows apps
+
+The [Windows 11 benchmarks](benchmarks/README.md) check window lists, field values, file names and edits in real apps. The scripts record warm-ups, failed reads and resource use separately. Run them with the Windows Computer Use plugin in Codex for paired results, or with PowerShell and Node.js for Controle alone.
+
 ## Get started
 
 1. Download the installer and verify its SHA-256 against the release notes. This build is unsigned.
@@ -80,4 +84,4 @@ Ordinary desktop actions work without Python. Text recognition uses installed Wi
 
 Close connected clients before installing a newer release or uninstalling through Windows Settings. If you edited the Codex entry, review it after uninstalling.
 
-This repository hosts the Windows installer and release notes. Third-party notices are installed with the program.
+This repository hosts the Windows installer, release notes and benchmark scripts. Third-party notices are installed with the program.
