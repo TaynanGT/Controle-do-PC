@@ -2,30 +2,50 @@
 
 Control Windows apps from a terminal or a local MCP client. Setup, the action bar, command help and all four guides follow your Windows display language. Portuguese selects Brazilian Portuguese. Other languages default to English. Tool names, commands and JSON keys remain stable. Some dynamic errors may appear in Portuguese.
 
-**[Download Controle do PC 5.7.0 for Windows x64](https://github.com/TaynanGT/Controle-do-PC/releases/download/v5.7.0/Controle-do-PC-5.7.0-Windows-x64.exe)** · [Release notes and checksum](https://github.com/TaynanGT/Controle-do-PC/releases/tag/v5.7.0)
+**[Download Controle do PC 5.7.1 for Windows x64](https://github.com/TaynanGT/Controle-do-PC/releases/download/v5.7.1/Controle-do-PC-5.7.1-Windows-x64.exe)** · [Release notes and checksum](https://github.com/TaynanGT/Controle-do-PC/releases/tag/v5.7.1)
 
 ## Performance compared with Codex Computer Use
 
-On this Windows 11 PC, Controle do PC 5.7.0 took **59 ms** to change one field and read back the nine-field form, compared with **290 ms** for Codex's built-in Computer Use. Those are median tool response times. They exclude startup, model reasoning and chat latency.
+On my Windows 11 PC, listing open windows took **0.51 ms** with Controle do PC 5.7.1, down from **0.85 ms** with 5.7.0. That’s a **40.4%** drop in median response time. Codex Computer Use took **16.44 ms** on the same desktop.
 
-| Task | Pairs | Controle do PC median / P90 (ms) | Computer Use median / P90 (ms) | Median time saved | Pairs faster with Controle do PC |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| List open windows | 40 | 1.09 / 1.40 | 23.64 / 32.81 | 95.4% | 40/40 |
-| Read all 9 fields | 40 | 36.60 / 41.22 | 185.06 / 263.09 | 80.2% | 27/40 |
-| Read all 153 fields | 40 | 481.43 / 541.67 | 794.16 / 875.30 | 39.4% | 27/40 |
-| Change one field and read all 9 | 10 | 58.99 / 68.98 | 290.31 / 326.74 | 79.7% | 10/10 |
+### Listing open windows
 
-P90 is the time by which 90% of runs finished. **Computer Use was faster on repeated reads of the same unchanged form** in 26 of 27 pairs. When the previous form read was for the other window, Controle do PC was faster in all 53 pairs. This split is specific to these two test windows.
+| Tool | Median | P90 | Windows returned |
+| --- | ---: | ---: | ---: |
+| Controle do PC 5.7.1 | 0.506 ms | 0.669 ms | 7 |
+| Controle do PC 5.7.0 | 0.849 ms | 1.035 ms | 7 |
+| Codex Computer Use | 16.439 ms | 19.737 ms | 4 |
+
+Version 5.7.1 was faster than 5.7.0 in 119 of 120 rounds and faster than Computer Use in all 120. The two Controle do PC versions returned identical lists, including window order and metadata. Computer Use has its own rules for which windows it can target. All three clients found both test forms every time.
+
+### Reading forms
+
+| Task | Controle do PC 5.7.1 median / P90 (ms) | Computer Use median / P90 (ms) | Faster with Controle do PC |
+| --- | ---: | ---: | ---: |
+| Read 9 fields after switching forms | 3.39 / 4.84 | 140.47 / 172.28 | 40/40 |
+| Read 153 fields after switching forms | 35.30 / 46.21 | 755.69 / 821.55 | 40/40 |
+| Read 9 fields again, full list | 2.53 / 3.47 | 27.05 / 36.02 | 160/160 |
+| Read 153 fields again, full list | 22.01 / 28.16 | 31.28 / 41.14 | 155/160 |
+| Read 9 fields again, text fields only | 1.80 / 2.36 | 30.66 / 36.18 | 160/160 |
+| Read 153 fields again, text fields only | 18.16 / 31.74 | 31.69 / 51.44 | 157/160 |
+
+The closest result was a repeated read of the full 153-field form. It took 22.01 ms with Controle do PC and 31.28 ms with Computer Use. Across window listing and these six read tasks, 5.7.1 finished faster in **832 of 840 comparisons**. It had a lower median and P90 in all seven tasks. P90 is the time by which 90% of the calls finished.
+
+To read just the text fields, call `controles` with `{"titulo":"Registration","campos":true,"valores":true,"limite":0}`. Leave out `campos` to include buttons and other controls. The two views return different amounts of metadata.
+
+### Editing a field in the background
+
+I also compared both Controle do PC versions by changing one field and reading back all nine values. Version 5.7.1 took **9.25 ms** at the median (18.35 ms at P90), down from **76.06 ms** (139.68 ms at P90) with 5.7.0. It won all 40 pairs. This separate test used `sem_foco:true` and covered only the two local builds. The [earlier 5.7.0 comparison with Computer Use](https://github.com/TaynanGT/Controle-do-PC/blob/2b2b7c05a24569a7415fe103df39f84e3642b120/README.md#performance-compared-with-codex-computer-use) includes editing.
 
 <details>
-<summary>How I measured the 130 pairs</summary>
+<summary>How I measured the calls</summary>
 
-I used two Windows Forms windows with 9 and 153 text boxes on Windows 11 Pro build 26300. I rotated the order of the three read tasks and alternated which tool went first. I excluded four warm-up pairs per read task and two for editing. Both clients stayed connected. The same JavaScript clock timed each request through its response. The repeat count includes the first timed read if it followed a warm-up on the same form.
+I used two Windows Forms windows with 9 and 153 text boxes on Windows 11 Pro build 26300 with a Ryzen 9 9950X3D. All clients stayed connected. I used the same JavaScript clock from request to response, then checked the results outside the timed interval. The figures include the local connections and exclude setup, model reasoning and chat latency.
 
-- **Controle do PC** used local MCP over stdio. I called `contexto` to list windows and `controles` with `valores: true` and `limite: 0` to read the form. For edits I used `fluxo` with `escrever` and then read the form again.
-- **Computer Use** used the bundled Windows plugin (26.1212.32238) through `@oai/sky`. I called `list_windows` and `get_window_state` with accessibility text enabled and screenshots off. For edits I used `set_value` and then requested the window state again.
-
-I checked both test windows in each listing, every field ID and value on static reads, and the changed value after each edit. All timed checks passed. Between timed edits, Computer Use sometimes returned the previous value after the other tool had changed it. I refreshed the window state before continuing. The two interfaces return different amounts of metadata, so the timings cover the complete tool calls, including their respective connections.
+- **Controle do PC** used MCP over stdio. I called `contexto` without filters and `controles` with `valores:true` and `limite:0`. The text-only runs added `campos:true`. Edits used `fluxo` with `escrever`, then `controles`.
+- **Codex Computer Use** used the bundled Windows plugin (26.1212.32238) through `@oai/sky`. I called `list_windows` and `get_window_state` with accessibility text on and screenshots off. The same window-state call served as the baseline for both form views.
+- I rotated all six client orders for listing and excluded 12 warm-up rounds. For forms I alternated which client went first. I switched between forms for 40 pairs per size, then ran four blocks of 40 pairs per size and view on the same unchanged window. Each block started with a different task. I excluded four warm-up pairs per task in each block and four pairs per size when switching forms and four pairs for editing.
+- I checked both test window IDs and titles in every listing, every field ID and value on each read, and all nine values after each edit. Password fields were excluded. The results describe these two forms on this PC. Other apps, window counts and system load can change the timings.
 
 </details>
 
