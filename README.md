@@ -1,5 +1,7 @@
 # Controle do PC
 
+By [TayTech Studios](https://sites.google.com/view/taytechstudios)
+
 Control Windows apps from a terminal or a local MCP client. Find a field by name, change its value and check the result. Supported controls can work in the background while you keep typing in another app.
 
 **[Download 5.7.7 for Windows x64](https://github.com/TaynanGT/Controle-do-PC/releases/download/v5.7.7/Controle-do-PC-5.7.7-Windows-x64.exe)** · [Release notes and SHA-256](https://github.com/TaynanGT/Controle-do-PC/releases/tag/v5.7.7)
